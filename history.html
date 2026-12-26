@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riwayat Aktivitas — NaDiPix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/nadipix.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ndp-navbar sticky-top">
+        <div class="container">
+            <a class="ndp-brand" href="index.html">
+                <span class="ndp-brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1.8" fill="#FFFFFF"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.8" fill="#C4B5FD"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.8" fill="#93C5FD"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.8" fill="#FFFFFF" fill-opacity="0.9"/>
+                    </svg>
+                </span>
+                <span>NaDi<span class="ndp-text-gradient">Pix</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#nadipixNavbar" aria-controls="nadipixNavbar" aria-expanded="false" aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nadipixNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="index.html" href="index.html"><i class="bi bi-house-door"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="encode.html" href="encode.html"><i class="bi bi-lock"></i> Encode</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="decode.html" href="decode.html"><i class="bi bi-unlock"></i> Decode</a></li>
+                    <li class="nav-item d-none" id="navHistoryItem"><a class="nav-link ndp-nav-link" data-nav-page="history.html" href="history.html"><i class="bi bi-clock-history"></i> Riwayat</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="about.html" href="about.html"><i class="bi bi-info-circle"></i> About</a></li>
+                </ul>
+                <div id="navAuthContainer" class="ndp-nav-auth d-flex flex-column flex-lg-row align-items-lg-center gap-2 ms-lg-3 mt-3 mt-lg-0 pt-3 pt-lg-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="flashStatusContainer"></div>
+
+    <main>
+        <section class="ndp-page-header">
+            <div class="container">
+                <span class="ndp-badge mb-2"><i class="bi bi-clock-history"></i> Riwayat Akun</span>
+                <h1 class="h2 fw-bold mb-2">Riwayat Aktivitas Encode &amp; Decode</h1>
+                <p class="mb-0 text-white-50" style="max-width: 680px;">
+                    Daftar catatan metadata proses steganografi milik akunmu (tersimpan lokal di browser ini). Isi pesan rahasia dan file gambar tidak pernah disimpan.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="ndp-card p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="ndp-icon-box flex-shrink-0"><i class="bi bi-lock-fill"></i></div>
+                            <div>
+                                <div class="small text-muted fw-semibold">Total Encode</div>
+                                <div class="h3 fw-bold mb-0" style="color: var(--ndp-navy-900);" id="statTotalEncode">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="ndp-card p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="ndp-icon-box flex-shrink-0"><i class="bi bi-unlock-fill"></i></div>
+                            <div>
+                                <div class="small text-muted fw-semibold">Total Decode</div>
+                                <div class="h3 fw-bold mb-0" style="color: var(--ndp-navy-900);" id="statTotalDecode">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="ndp-card p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="ndp-icon-box flex-shrink-0"><i class="bi bi-activity"></i></div>
+                            <div>
+                                <div class="small text-muted fw-semibold">Total Aktivitas</div>
+                                <div class="h3 fw-bold mb-0" style="color: var(--ndp-navy-900);" id="statTotalAll">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ndp-card overflow-hidden">
+                    <div class="p-4 d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom">
+                        <div>
+                            <h2 class="h5 fw-bold mb-0" style="color: var(--ndp-navy-900);">Catatan Aktivitas</h2>
+                            <p class="small text-muted mb-0" id="historySubtitle">Menampilkan catatan terbaru</p>
+                        </div>
+                        <button type="button" id="clearHistoryBtn" class="btn btn-sm btn-outline-danger d-none align-items-center gap-1">
+                            <i class="bi bi-trash3"></i> Bersihkan Semua
+                        </button>
+                    </div>
+                    <div id="historyBody"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ndp-footer">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="fw-bold text-white d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock-fill text-primary"></i> NaDiPix</div>
+                    <p class="small mb-0 mt-1 text-secondary">Hide Your Message, Protect Your Privacy.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-inline-flex flex-wrap justify-content-center gap-3 small">
+                        <a href="index.html">Home</a>
+                        <a href="encode.html">Encode</a>
+                        <a href="decode.html">Decode</a>
+                        <a href="history.html" id="footerHistoryLink" class="d-none">Riwayat</a>
+                        <a href="about.html">About</a>
+                    </div>
+                    <div class="small text-secondary mt-1">&copy; <span id="footerYear"></span> NaDiPix &middot; Steganografi Gambar Metode LSB</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/history.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = window.NaDiPixAuth.requireAuth();
+            if (!user) return;
+
+            const { formatNumber, escapeHtml } = window.NaDiPixUI;
+            document.getElementById('historySubtitle').textContent = `Menampilkan catatan terbaru milik ${user.name}`;
+            const clearBtn = document.getElementById('clearHistoryBtn');
+            const body = document.getElementById('historyBody');
+
+            function formatDate(iso) {
+                try {
+                    const d = new Date(iso);
+                    return d.toLocaleString('id-ID', {
+                        day: '2-digit', month: '2-digit', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    }).replace('.', ':');
+                } catch (_) {
+                    return '-';
+                }
+            }
+
+            function render() {
+                const stats = window.NaDiPixHistory.getStats(user.id);
+                const logs = window.NaDiPixHistory.getAll(user.id);
+
+                document.getElementById('statTotalEncode').textContent = formatNumber(stats.totalEncode);
+                document.getElementById('statTotalDecode').textContent = formatNumber(stats.totalDecode);
+                document.getElementById('statTotalAll').textContent = formatNumber(stats.totalAll);
+
+                if (!logs.length) {
+                    clearBtn.classList.add('d-none');
+                    clearBtn.classList.remove('d-inline-flex');
+                    body.innerHTML = `
+                        <div class="p-5 text-center">
+                            <div class="ndp-dropzone-icon mb-3"><i class="bi bi-journal-x"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Belum Ada Riwayat</h3>
+                            <p class="text-muted small mb-4">Mulai gunakan fitur Encode atau Decode agar catatan aktivitas teknismu tercatat di sini.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <a href="encode.html" class="btn btn-ndp-primary btn-sm"><i class="bi bi-lock-fill me-1"></i> Mulai Encode</a>
+                                <a href="decode.html" class="btn btn-ndp-soft btn-sm"><i class="bi bi-unlock-fill me-1"></i> Buka Decode</a>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                clearBtn.classList.remove('d-none');
+                clearBtn.classList.add('d-inline-flex');
+
+                const rowsHtml = logs.map((log) => {
+                    const actionBadge = log.action === 'encode'
+                        ? `<span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2"><i class="bi bi-lock-fill me-1"></i> Encode</span>`
+                        : `<span class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2"><i class="bi bi-unlock-fill me-1"></i> Decode</span>`;
+
+                    return `
+                        <tr>
+                            <td class="ps-4">${actionBadge}</td>
+                            <td><span class="font-mono-code text-truncate d-inline-block" style="max-width:220px;" title="${escapeHtml(log.filename)}">${escapeHtml(log.filename)}</span></td>
+                            <td class="text-nowrap">${formatNumber(log.imageWidth)} &times; ${formatNumber(log.imageHeight)} px</td>
+                            <td class="text-nowrap"><strong>${formatNumber(log.messageBytes)} B</strong> <span class="text-muted">(${formatNumber(log.messageChars)} kar.)</span></td>
+                            <td><span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary border px-2 py-1"><i class="bi bi-patch-check me-1"></i> ${escapeHtml(log.integrityMode || 'CRC32 Check')}</span></td>
+                            <td class="text-nowrap text-muted">${escapeHtml(formatDate(log.createdAt))}</td>
+                            <td class="text-end pe-4">
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-delete-id="${escapeHtml(log.id)}" title="Hapus catatan"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                body.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-uppercase text-muted">
+                                <tr>
+                                    <th class="ps-4">Aktivitas</th>
+                                    <th>Nama File</th>
+                                    <th>Resolusi</th>
+                                    <th>Ukuran Pesan</th>
+                                    <th>Integritas</th>
+                                    <th>Waktu</th>
+                                    <th class="text-end pe-4">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="small">${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+
+                body.querySelectorAll('[data-delete-id]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (confirm('Hapus catatan riwayat ini?')) {
+                            window.NaDiPixHistory.removeEntry(user.id, btn.dataset.deleteId);
+                            render();
+                        }
+                    });
+                });
+            }
+
+            clearBtn.addEventListener('click', () => {
+                if (confirm('Yakin ingin menghapus seluruh riwayat aktivitas akunmu?')) {
+                    window.NaDiPixHistory.clearAll(user.id);
+                    render();
+                }
+            });
+
+            render();
+        });
+    </script>
+</body>
+</html>

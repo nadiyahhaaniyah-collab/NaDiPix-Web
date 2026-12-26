@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About — NaDiPix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/nadipix.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ndp-navbar sticky-top">
+        <div class="container">
+            <a class="ndp-brand" href="index.html">
+                <span class="ndp-brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1.8" fill="#FFFFFF"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.8" fill="#C4B5FD"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.8" fill="#93C5FD"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.8" fill="#FFFFFF" fill-opacity="0.9"/>
+                    </svg>
+                </span>
+                <span>NaDi<span class="ndp-text-gradient">Pix</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#nadipixNavbar" aria-controls="nadipixNavbar" aria-expanded="false" aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nadipixNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="index.html" href="index.html"><i class="bi bi-house-door"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="encode.html" href="encode.html"><i class="bi bi-lock"></i> Encode</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="decode.html" href="decode.html"><i class="bi bi-unlock"></i> Decode</a></li>
+                    <li class="nav-item d-none" id="navHistoryItem"><a class="nav-link ndp-nav-link" data-nav-page="history.html" href="history.html"><i class="bi bi-clock-history"></i> Riwayat</a></li>
+                    <li class="nav-item"><a class="nav-link ndp-nav-link" data-nav-page="about.html" href="about.html"><i class="bi bi-info-circle"></i> About</a></li>
+                </ul>
+                <div id="navAuthContainer" class="ndp-nav-auth d-flex flex-column flex-lg-row align-items-lg-center gap-2 ms-lg-3 mt-3 mt-lg-0 pt-3 pt-lg-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="flashStatusContainer"></div>
+
+    <main>
+        <section class="ndp-page-header">
+            <div class="container">
+                <span class="ndp-badge mb-2"><i class="bi bi-info-circle-fill"></i> Tentang NaDiPix</span>
+                <h1 class="h2 fw-bold mb-2">Tentang Aplikasi NaDiPix</h1>
+                <p class="mb-0 text-white-50" style="max-width: 680px;">
+                    Hide Your Message, Protect Your Privacy. Aplikasi web steganografi gambar untuk menyembunyikan dan mengekstrak pesan teks menggunakan metode Least Significant Bit (LSB).
+                </p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-7">
+                        <div class="ndp-card p-4 p-lg-5 h-100">
+                            <div class="ndp-icon-box mb-3"><i class="bi bi-bullseye"></i></div>
+                            <h2 class="h4 fw-bold mb-3" style="color: var(--ndp-navy-900);">Tujuan Pembuatan</h2>
+                            <p class="text-muted">
+                                NaDiPix dibuat sebagai proyek tugas kuliah berbasis web untuk mendemonstrasikan penerapan nyata teknik <strong>steganografi digital</strong> dalam menjaga kerahasiaan pesan menggunakan media gambar.
+                            </p>
+                            <p class="text-muted mb-3">
+                                Berbeda dengan kriptografi yang mengubah pesan menjadi teks acak yang tampak mencurigakan, steganografi menyamarkan keberadaan pesan itu sendiri di dalam file gambar biasa sehingga komunikasi tampak wajar secara visual.
+                            </p>
+                            <div class="alert alert-light border rounded-4 small mb-0">
+                                <i class="bi bi-globe2 text-primary me-1"></i>
+                                <strong>Versi Demo Online:</strong> Seluruh proses piksel LSB dijalankan 100% di sisi browser menggunakan Canvas API — gambar &amp; pesan tidak pernah dikirim ke server. Akun &amp; riwayat pada versi online statis ini disimpan secara lokal di browser (<code>localStorage</code>) dengan hash SHA-256.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="ndp-card p-4 p-lg-5 h-100 text-white" style="background: var(--ndp-gradient-dark); border: none;">
+                            <h2 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+                                <i class="bi bi-stack text-info"></i> Teknologi yang Digunakan
+                            </h2>
+                            <ul class="list-unstyled small mb-0 d-flex flex-column gap-3">
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">HTML5 Canvas API &amp; JavaScript</div>
+                                        <div class="text-white-50">Pengolahan piksel RGB &amp; algoritma LSB lossless</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">CRC32 Checksum (IEEE 802.3)</div>
+                                        <div class="text-white-50">Verifikasi integritas &amp; deteksi kerusakan bit</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">Web Crypto API (SHA-256)</div>
+                                        <div class="text-white-50">Hashing password akun lokal di browser</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">Bootstrap 5 &amp; CSS Custom</div>
+                                        <div class="text-white-50">Desain modern responsif laptop &amp; ponsel</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">Laravel &amp; PHP GD</div>
+                                        <div class="text-white-50">Versi full-stack lokal (kompatibel payload NDP2)</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill text-info flex-shrink-0 mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-white">Netlify &amp; GitHub</div>
+                                        <div class="text-white-50">Hosting statis gratis 24 jam &amp; kontrol versi</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ndp-card p-4 p-lg-5 mb-4">
+                    <h2 class="h4 fw-bold mb-3" style="color: var(--ndp-navy-900);">
+                        <i class="bi bi-cpu text-primary me-2"></i> Cara Kerja Metode Least Significant Bit (LSB)
+                    </h2>
+                    <p class="text-muted">
+                        Setiap piksel gambar digital RGB tersusun dari tiga kanal warna — <strong>Red (R)</strong>, <strong>Green (G)</strong>, dan <strong>Blue (B)</strong> — dengan rentang nilai <code>0</code> sampai <code>255</code> (8 bit biner). Bit paling kanan disebut <em>Least Significant Bit (LSB)</em>. Mengubah bit ini hanya mengubah nilai warna paling banyak <strong>&plusmn;1</strong>, sehingga perubahan warna tidak terlihat oleh mata manusia.
+                    </p>
+
+                    <div class="table-responsive my-4">
+                        <table class="table table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Kanal</th>
+                                    <th>Nilai Awal</th>
+                                    <th>Biner Awal</th>
+                                    <th>Bit Pesan</th>
+                                    <th>Biner Setelah LSB</th>
+                                    <th>Nilai Akhir</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono-code small">
+                                <tr>
+                                    <td class="fw-bold text-danger">Red (R)</td>
+                                    <td>200</td>
+                                    <td>1100100<span class="ndp-bit-lsb">0</span></td>
+                                    <td><span class="badge bg-primary">1</span></td>
+                                    <td>1100100<span class="ndp-bit-lsb">1</span></td>
+                                    <td>201</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-success">Green (G)</td>
+                                    <td>153</td>
+                                    <td>1001100<span class="ndp-bit-lsb">1</span></td>
+                                    <td><span class="badge bg-primary">0</span></td>
+                                    <td>1001100<span class="ndp-bit-lsb">0</span></td>
+                                    <td>152</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-primary">Blue (B)</td>
+                                    <td>101</td>
+                                    <td>0110010<span class="ndp-bit-lsb">1</span></td>
+                                    <td><span class="badge bg-primary">1</span></td>
+                                    <td>0110010<span class="ndp-bit-lsb">1</span></td>
+                                    <td>101</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="h5 fw-bold mt-4 mb-3">Struktur Payload Data NaDiPix (<code class="font-mono-code">NDP2</code>)</h3>
+                    <p class="small text-muted mb-3">
+                        Menyimpan header penanda, panjang pesan UTF-8, serta checksum integritas <strong>CRC32</strong> agar kerusakan meskipun hanya 1 bit langsung terdeteksi. Format ini <strong>kompatibel penuh</strong> antara versi Laravel PHP GD dan versi web statis.
+                    </p>
+                    <div class="ndp-payload-strip mb-4">
+                        <div class="ndp-payload-block ndp-payload-sig">
+                            <div class="small text-white-50">4 Byte (32 bit)</div>
+                            <div class="fw-bold fs-5 font-mono-code">NDP2</div>
+                            <div class="small mt-1">Penanda unik versi dengan checksum CRC32.</div>
+                        </div>
+                        <div class="ndp-payload-block ndp-payload-len">
+                            <div class="small text-white-50">4B Panjang + 4B CRC32</div>
+                            <div class="fw-bold fs-5 font-mono-code">LEN + CRC</div>
+                            <div class="small mt-1">Ukuran pesan UTF-8 &amp; checksum verifikasi keutuhan data.</div>
+                        </div>
+                        <div class="ndp-payload-block ndp-payload-data">
+                            <div class="small text-white-50">N Byte (UTF-8)</div>
+                            <div class="fw-bold fs-5 font-mono-code">SECRET MESSAGE</div>
+                            <div class="small mt-1">Isi pesan rahasia (Bahasa Indonesia, tanda baca, emoji).</div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border rounded-4 small mb-0">
+                        <i class="bi bi-shield-check text-primary me-1"></i>
+                        <strong>Verifikasi Integritas vs Kompresi Lossy:</strong> Metode LSB domain spasial secara alami sensitif terhadap kompresi ulang (seperti konversi ke JPEG) atau resize gambar. NaDiPix mengatasinya dengan mewajibkan output <strong>PNG lossless</strong>, menolak format terkompresi saat Decode, serta memverifikasi integritas bit menggunakan <strong>CRC32</strong> agar gambar rusak langsung terdeteksi.
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <a href="encode.html" class="btn btn-ndp-primary me-2 mb-2"><i class="bi bi-lock-fill me-1"></i> Coba Encode Sekarang</a>
+                    <a href="decode.html" class="btn btn-ndp-soft mb-2"><i class="bi bi-unlock-fill me-1"></i> Coba Decode Sekarang</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ndp-footer">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="fw-bold text-white d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock-fill text-primary"></i> NaDiPix</div>
+                    <p class="small mb-0 mt-1 text-secondary">Hide Your Message, Protect Your Privacy.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-inline-flex flex-wrap justify-content-center gap-3 small">
+                        <a href="index.html">Home</a>
+                        <a href="encode.html">Encode</a>
+                        <a href="decode.html">Decode</a>
+                        <a href="history.html" id="footerHistoryLink" class="d-none">Riwayat</a>
+                        <a href="about.html">About</a>
+                    </div>
+                    <div class="small text-secondary mt-1">&copy; <span id="footerYear"></span> NaDiPix &middot; Steganografi Gambar Metode LSB</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
