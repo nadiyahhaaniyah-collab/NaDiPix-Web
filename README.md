@@ -89,4 +89,13 @@ NaDiPix-Web/
 
 ## Pengembang
 
-Proyek tugas kuliah oleh **Kelompok 2 — NaDiPix**.
+- **Kelompok:** Kelompok 2
+- **Mata Kuliah:** KRIPTOGRAFI DAN STEGANOGRAFI (A1)
+
+**Anggota Kelompok:**
+1. Ramza Nadra Syaf (`240170124`)
+2. Neza Akila (`240170173`)
+3. Nafisa Azahra Salsabila (`240170185`)
+4. Nadiyah Haaniyah Hasibuan (`240170188`)
+5. Fathimah Az Zuhra (`240170193`)
+6. Nahwah Azimah (`240170201`)
