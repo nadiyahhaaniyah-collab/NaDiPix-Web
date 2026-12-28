@@ -16,7 +16,6 @@ Repository ini berisi **versi web statis (HTML, CSS, JavaScript Canvas API)** ya
 | **Hosting Asli (Netlify)** | https://willowy-sunflower-ea412b.netlify.app/ | Alamat hosting statis NaDiPix di Netlify. |
 | **GitHub — Versi Web Statis** | https://github.com/nadiyahhaaniyah-collab/NaDiPix-Web | Source code HTML, CSS, dan JavaScript (repo ini). |
 | **GitHub — Versi Laravel** | https://github.com/nadiyahhaaniyah-collab/NaDiPix | Source code full-stack Laravel 13, PHP 8.3, PHP GD, & SQLite. |
-| **Video Tutorial (YouTube)** | `[Tempel link YouTube di sini]` | Demonstrasi dan panduan penggunaan aplikasi (±4 menit). |
 
 ---
 
